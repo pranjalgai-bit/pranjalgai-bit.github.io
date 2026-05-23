@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Pranjal Gai — Writer · Brand Strategist · Creator</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --ink: #0e0c0a;
+    --paper: #f5f0e8;
+    --warm: #c9a96e;
+    --muted: #8a7e6f;
+    --faint: #e8e1d4;
+    --accent: #b85c38;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    overflow-x: hidden;
+    cursor: default;
+  }
+
+  /* ── GRAIN OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.4rem 3rem;
+    z-index: 100;
+    background: linear-gradient(to bottom, var(--paper) 60%, transparent);
+  }
+  .nav-logo {
+    font-size: 1.1rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    font-weight: 300;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+  .nav-links a {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--ink); }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 8rem 3rem 4rem;
+    gap: 4rem;
+    position: relative;
+  }
+
+  .hero-text { max-width: 520px; }
+
+  .hero-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.4rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.2s forwards;
+  }
+
+  .hero-name {
+    font-size: clamp(4rem, 7vw, 7rem);
+    font-weight: 300;
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.8rem;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.4s forwards;
+  }
+  .hero-name em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .hero-desc {
+    font-size: 1.25rem;
+    font-weight: 300;
+    line-height: 1.7;
+    color: var(--muted);
+    max-width: 400px;
+    margin-bottom: 2.8rem;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.6s forwards;
+  }
+
+  .hero-ctas {
+    display: flex;
+    gap: 1.2rem;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.8s forwards;
+  }
+
+  .btn {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 0.85rem 2rem;
+    text-decoration: none;
+    transition: all 0.25s;
+  }
+  .btn-primary {
+    background: var(--ink);
+    color: var(--paper);
+    border: 1px solid var(--ink);
+  }
+  .btn-primary:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+  .btn-outline {
+    border: 1px solid var(--muted);
+    color: var(--ink);
+  }
+  .btn-outline:hover {
+    border-color: var(--ink);
+  }
+
+  .hero-visual {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    animation: fadeIn 1.2s 0.5s forwards;
+  }
+
+  .hero-card {
+    width: 340px;
+    background: var(--ink);
+    color: var(--paper);
+    padding: 3rem 2.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-card::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 160px; height: 160px;
+    border-radius: 50%;
+    background: var(--accent);
+    opacity: 0.15;
+  }
+  .hero-card-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--warm);
+    margin-bottom: 1.8rem;
+  }
+  .hero-card-title {
+    font-size: 1.9rem;
+    font-weight: 300;
+    font-style: italic;
+    line-height: 1.2;
+    margin-bottom: 0.6rem;
+  }
+  .hero-card-sub {
+    font-size: 0.85rem;
+    color: #aaa;
+    margin-bottom: 2rem;
+  }
+  .hero-card-divider {
+    width: 40px;
+    height: 1px;
+    background: var(--warm);
+    margin-bottom: 1.6rem;
+  }
+  .hero-card-quote {
+    font-size: 1rem;
+    font-style: italic;
+    line-height: 1.6;
+    color: #ccc;
+    margin-bottom: 2rem;
+  }
+  .hero-card-link {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--warm);
+    text-decoration: none;
+    border-bottom: 1px solid var(--warm);
+    padding-bottom: 2px;
+    transition: opacity 0.2s;
+  }
+  .hero-card-link:hover { opacity: 0.7; }
+
+  /* ── SECTION COMMON ── */
+  section { padding: 7rem 3rem; }
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1rem;
+  }
+  .section-heading {
+    font-size: clamp(2.4rem, 4vw, 3.8rem);
+    font-weight: 300;
+    line-height: 1.1;
+    margin-bottom: 3rem;
+  }
+  .section-heading em { font-style: italic; color: var(--muted); }
+
+  /* ── ABOUT ── */
+  #about {
+    background: var(--ink);
+    color: var(--paper);
+  }
+  #about .section-label { color: var(--warm); }
+  #about .section-heading em { color: var(--warm); }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 5rem;
+    align-items: start;
+  }
+  .about-body {
+    font-size: 1.2rem;
+    line-height: 1.85;
+    color: #ccc;
+    font-weight: 300;
+  }
+  .about-body p + p { margin-top: 1.4rem; }
+  .about-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    padding-top: 1rem;
+  }
+  .stat-item {}
+  .stat-num {
+    font-size: 2.8rem;
+    font-weight: 300;
+    color: var(--warm);
+    line-height: 1;
+    margin-bottom: 0.3rem;
+  }
+  .stat-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* ── WRITING ── */
+  #writing { background: var(--faint); }
+
+  .writing-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5px;
+    background: var(--muted);
+    border: 1.5px solid var(--muted);
+  }
+  .writing-card {
+    background: var(--paper);
+    padding: 2.4rem 2rem;
+    transition: background 0.2s;
+    position: relative;
+  }
+  .writing-card:hover { background: var(--ink); color: var(--paper); }
+  .writing-card:hover .card-tag { color: var(--warm); }
+  .writing-card:hover .card-body { color: #aaa; }
+  .writing-card:hover .card-link { color: var(--warm); border-color: var(--warm); }
+
+  .card-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1rem;
+    transition: color 0.2s;
+  }
+  .card-title {
+    font-size: 1.35rem;
+    font-weight: 400;
+    line-height: 1.3;
+    margin-bottom: 0.8rem;
+  }
+  .card-body {
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: var(--muted);
+    margin-bottom: 1.5rem;
+    font-weight: 300;
+    transition: color 0.2s;
+  }
+  .card-link {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink);
+    text-decoration: none;
+    border-bottom: 1px solid var(--ink);
+    padding-bottom: 2px;
+    transition: all 0.2s;
+  }
+
+  /* ── BOOK ── */
+  #book {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+    padding: 7rem 3rem;
+  }
+
+  .book-visual {
+    position: relative;
+  }
+  .book-cover {
+    width: 260px;
+    height: 370px;
+    background: linear-gradient(135deg, #1a1208 0%, #2d1f0e 50%, #0e0c0a 100%);
+    position: relative;
+    box-shadow: 12px 16px 40px rgba(0,0,0,0.25), -4px 0 0 #c9a96e inset;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 2rem 1.8rem;
+    color: var(--paper);
+    margin-left: 3rem;
+  }
+  .book-cover::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 3px,
+      rgba(255,255,255,0.015) 3px,
+      rgba(255,255,255,0.015) 4px
+    );
+  }
+  .book-cover-ornament {
+    position: absolute;
+    top: 1.8rem; left: 1.8rem; right: 1.8rem;
+    height: 1px;
+    background: var(--warm);
+    opacity: 0.5;
+  }
+  .book-cover-ornament2 {
+    position: absolute;
+    top: 2.2rem; left: 1.8rem; right: 1.8rem;
+    height: 1px;
+    background: var(--warm);
+    opacity: 0.3;
+  }
+  .book-cover-title {
+    font-size: 1.7rem;
+    font-weight: 300;
+    font-style: italic;
+    line-height: 1.15;
+    position: relative;
+    z-index: 1;
+    margin-bottom: 0.5rem;
+  }
+  .book-cover-author {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--warm);
+    position: relative;
+    z-index: 1;
+  }
+  .book-shadow {
+    position: absolute;
+    bottom: -12px;
+    left: 3rem;
+    right: -1.5rem;
+    height: 24px;
+    background: radial-gradient(ellipse at 50% 0%, rgba(0,0,0,0.18) 0%, transparent 70%);
+  }
+
+  .book-info .section-label { color: var(--accent); }
+  .book-title {
+    font-size: clamp(2.6rem, 4vw, 3.8rem);
+    font-weight: 300;
+    font-style: italic;
+    line-height: 1.1;
+    margin-bottom: 1rem;
+  }
+  .book-byline {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 2rem;
+  }
+  .book-desc {
+    font-size: 1.15rem;
+    line-height: 1.8;
+    color: var(--muted);
+    font-weight: 300;
+    margin-bottom: 2.5rem;
+    max-width: 440px;
+  }
+  .book-ctas { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+  /* ── EXPERIENCE ── */
+  #experience { background: var(--faint); }
+
+  .exp-list { display: flex; flex-direction: column; gap: 0; }
+  .exp-item {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 3rem;
+    padding: 2.5rem 0;
+    border-bottom: 1px solid var(--faint);
+    border-top: 1px solid #d5cfc4;
+    transition: background 0.2s;
+  }
+  .exp-item:first-child { border-top: none; }
+  .exp-meta {
+    padding-top: 0.2rem;
+  }
+  .exp-company {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.3rem;
+  }
+  .exp-period {
+    font-size: 0.85rem;
+    color: var(--muted);
+    font-style: italic;
+  }
+  .exp-role {
+    font-size: 1.5rem;
+    font-weight: 400;
+    margin-bottom: 0.8rem;
+  }
+  .exp-points {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+  .exp-points li {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--muted);
+    font-weight: 300;
+    padding-left: 1.2rem;
+    position: relative;
+  }
+  .exp-points li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--warm);
+    font-size: 0.8rem;
+  }
+
+  /* ── SKILLS ── */
+  #skills { background: var(--ink); color: var(--paper); }
+  #skills .section-label { color: var(--warm); }
+  #skills .section-heading em { color: var(--warm); }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+  }
+  .skill-group {}
+  .skill-group-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--warm);
+    margin-bottom: 1.2rem;
+    padding-bottom: 0.8rem;
+    border-bottom: 1px solid #333;
+  }
+  .skill-tags {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+  .skill-tag {
+    font-size: 1.05rem;
+    font-weight: 300;
+    color: #ccc;
+    line-height: 1.3;
+  }
+
+  /* ── CONTACT ── */
+  #contact {
+    text-align: center;
+    padding: 8rem 3rem;
+    background: var(--paper);
+    position: relative;
+    overflow: hidden;
+  }
+  #contact::before {
+    content: 'CONNECT';
+    position: absolute;
+    font-size: 18vw;
+    font-weight: 300;
+    letter-spacing: -0.04em;
+    color: transparent;
+    -webkit-text-stroke: 1px var(--faint);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    white-space: nowrap;
+    pointer-events: none;
+  }
+  .contact-inner { position: relative; z-index: 1; }
+  .contact-heading {
+    font-size: clamp(2.4rem, 5vw, 4.5rem);
+    font-weight: 300;
+    line-height: 1.1;
+    margin-bottom: 1.2rem;
+  }
+  .contact-heading em { font-style: italic; color: var(--accent); }
+  .contact-sub {
+    font-size: 1.1rem;
+    color: var(--muted);
+    font-weight: 300;
+    margin-bottom: 3rem;
+  }
+  .contact-links {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+    margin-bottom: 3rem;
+  }
+  .contact-link {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    border-bottom: 1px solid var(--muted);
+    padding-bottom: 3px;
+    transition: all 0.2s;
+  }
+  .contact-link:hover { color: var(--accent); border-color: var(--accent); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink);
+    color: var(--muted);
+    padding: 2rem 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.1em;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+
+  /* ── SCROLL REVEAL ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    #hero { grid-template-columns: 1fr; padding-top: 6rem; }
+    .hero-visual { display: none; }
+    .about-grid, #book { grid-template-columns: 1fr; gap: 3rem; }
+    .writing-grid { grid-template-columns: 1fr; }
+    .skills-grid { grid-template-columns: 1fr 1fr; }
+    .exp-item { grid-template-columns: 1fr; gap: 0.5rem; }
+    nav { padding: 1.2rem 1.5rem; }
+    .nav-links { gap: 1.4rem; }
+    section { padding: 5rem 1.5rem; }
+    #book { padding: 5rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-logo">Pranjal Gai</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#book">Book</a></li>
+    <li><a href="#writing">Writing</a></li>
+    <li><a href="#experience">Work</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-text">
+    <p class="hero-eyebrow">Writer · Brand Strategist · Creator</p>
+    <h1 class="hero-name">Pranjal<br/><em>Gai</em></h1>
+    <p class="hero-desc">I tell stories that move people — through books, brands, and everything in between. Singapore-based, India-raised, globally curious.</p>
+    <div class="hero-ctas">
+      <a href="#book" class="btn btn-primary">Read My Book</a>
+      <a href="#writing" class="btn btn-outline">Explore Writing</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-card">
+      <p class="hero-card-tag">Latest Release — 2025</p>
+      <h2 class="hero-card-title">Still Unfolding</h2>
+      <p class="hero-card-sub">A debut that refuses to be boxed in.</p>
+      <div class="hero-card-divider"></div>
+      <p class="hero-card-quote">"Some stories don't end — they simply keep becoming."</p>
+      <a href="https://amazon.in" target="_blank" class="hero-card-link">Available on Amazon ↗</a>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <p class="section-label reveal">About</p>
+  <h2 class="section-heading reveal">Words are my <em>medium,</em><br/>meaning is my craft.</h2>
+  <div class="about-grid">
+    <div class="about-body reveal">
+      <p>I'm Pranjal — a writer, brand strategist, and published author currently pursuing my MSc in Entrepreneurship & Innovation at Singapore Management University. My work lives at the intersection of creativity and strategy.</p>
+      <p>From crafting integrated campaigns for global brands at Leo Burnett (Publicis Groupe) to publishing essays on Medium that explore branding, mental health, and the texture of everyday life — I approach every project with the same question: what does this really mean to the person on the other end?</p>
+      <p>I've designed mobile interfaces, spoken on UC Irvine's Catalyst Radio about digital storytelling, and in 2025, released my debut book <em>Still Unfolding</em>. I'm also a former member of India's National Swimming Team.</p>
+    </div>
+    <div class="about-stats reveal">
+      <div class="stat-item">
+        <div class="stat-num">10K+</div>
+        <div class="stat-label">Medium Views</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">01</div>
+        <div class="stat-label">Published Book</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">3+</div>
+        <div class="stat-label">Years in Brand & Marketing</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">SMU</div>
+        <div class="stat-label">MSc Entrepreneurship & Innovation</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOK -->
+<section id="book" style="background:var(--paper);">
+  <div class="book-visual reveal">
+    <div class="book-cover">
+      <div class="book-cover-ornament"></div>
+      <div class="book-cover-ornament2"></div>
+      <div class="book-cover-title">Still<br/>Unfolding</div>
+      <div class="book-cover-author">Pranjal Gai</div>
+    </div>
+    <div class="book-shadow"></div>
+  </div>
+  <div class="book-info reveal">
+    <p class="section-label">Debut Book · 2025</p>
+    <h2 class="book-title">Still Unfolding</h2>
+    <p class="book-byline">By Pranjal Gai</p>
+    <p class="book-desc">A debut work that resists easy definition. Part memoir, part meditation — <em>Still Unfolding</em> moves through questions of identity, belonging, and becoming. For anyone who has ever felt mid-sentence in their own story.</p>
+    <div class="book-ctas">
+      <a href="https://amazon.in" target="_blank" class="btn btn-primary">Buy on Amazon</a>
+      <a href="https://flipkart.com" target="_blank" class="btn btn-outline">Buy on Flipkart</a>
+    </div>
+  </div>
+</section>
+
+<!-- WRITING -->
+<section id="writing">
+  <p class="section-label reveal">Writing</p>
+  <h2 class="section-heading reveal">Essays, ideas &<br/><em>dispatches from the mind.</em></h2>
+  <div class="writing-grid reveal">
+    <div class="writing-card">
+      <p class="card-tag">Pop Culture · 3 min read</p>
+      <h3 class="card-title">The Simpsons Knew We'd Be a Mess</h3>
+      <p class="card-body">On the show's uncanny ability to predict our world — from Trump to smartwatches to corporate media — and what that says about us, not them.</p>
+      <a href="https://medium.com/be-open/the-simpsons-knew-wed-be-a-mess-47c6934f2800" target="_blank" class="card-link">Read on Medium ↗</a>
+    </div>
+    <div class="writing-card">
+      <p class="card-tag">Culture · 2 min read</p>
+      <h3 class="card-title">The Cult of the Dissociative Pout</h3>
+      <p class="card-body">Why this lobotomy-chic, dead-eyed pose is taking over your Instagram feed — and becoming the duckface of a nihilistic era.</p>
+      <a href="https://medium.com/@pranjalgai_/the-cult-of-the-dissociative-pout-why-this-lobotomy-chic-dead-eyed-pose-is-taking-over-your-63f90d78b5f3" target="_blank" class="card-link">Read on Medium ↗</a>
+    </div>
+    <div class="writing-card">
+      <p class="card-tag">More Writing</p>
+      <h3 class="card-title">Read All Essays on Medium</h3>
+      <p class="card-body">Exploring branding, culture, mental health, and the texture of modern life. New pieces published regularly.</p>
+      <a href="https://medium.com/@pranjalgai_" target="_blank" class="card-link">Visit Medium Profile ↗</a>
+    </div>
+  </div>
+  <div style="margin-top:2rem;" class="reveal">
+    <a href="https://medium.com" target="_blank" class="btn btn-outline">All Essays on Medium ↗</a>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <p class="section-label reveal">Experience</p>
+  <h2 class="section-heading reveal">Where I've<br/><em>made things.</em></h2>
+  <div class="exp-list">
+    <div class="exp-item reveal">
+      <div class="exp-meta">
+        <p class="exp-company">Leo Burnett / Publicis Groupe</p>
+        <p class="exp-period">Oct 2023 – Dec 2023</p>
+      </div>
+      <div>
+        <h3 class="exp-role">Brand Service Associate & Copywriter</h3>
+        <ul class="exp-points">
+          <li>Led integrated marketing campaigns for Airtel; boosted engagement by 20%</li>
+          <li>Delivered copy for Mountain Dew, Cream Bell and Airtel, improving recall by 15%</li>
+          <li>Collaborated across creative & media teams to sharpen brand messaging</li>
+        </ul>
+      </div>
+    </div>
+    <div class="exp-item reveal">
+      <div class="exp-meta">
+        <p class="exp-company">Leo Burnett / Publicis Groupe</p>
+        <p class="exp-period">Jul 2023 – Sep 2023</p>
+      </div>
+      <div>
+        <h3 class="exp-role">Brand Service Intern</h3>
+        <ul class="exp-points">
+          <li>Conducted research driving a 22% lift in brand awareness</li>
+          <li>Supported multi-channel campaign strategy & copy development for PepsiCo</li>
+          <li>Streamlined workflows, cutting delivery time by 30%</li>
+        </ul>
+      </div>
+    </div>
+    <div class="exp-item reveal">
+      <div class="exp-meta">
+        <p class="exp-company">Ernst & Young, SRBC & CO LLP</p>
+        <p class="exp-period">Jul 2022 – Sep 2022</p>
+      </div>
+      <div>
+        <h3 class="exp-role">Audit Intern</h3>
+        <ul class="exp-points">
+          <li>Supported audits for FMCG clients; improved data efficiency by 15%</li>
+          <li>Analyzed financial data and flagged discrepancies, enhancing reporting accuracy</li>
+          <li>Coordinated with cross-functional teams, improving communication flow by 20%</li>
+        </ul>
+      </div>
+    </div>
+    <div class="exp-item reveal">
+      <div class="exp-meta">
+        <p class="exp-company">Freelance</p>
+        <p class="exp-period">Ongoing</p>
+      </div>
+      <div>
+        <h3 class="exp-role">UI/UX Designer</h3>
+        <ul class="exp-points">
+          <li>Designed websites & mobile prototypes for startups in wellness, fashion & fintech</li>
+          <li>Tools: Figma, Wix Studio</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <p class="section-label reveal">Skills & Tools</p>
+  <h2 class="section-heading reveal">What I <em>bring</em><br/>to the table.</h2>
+  <div class="skills-grid reveal">
+    <div class="skill-group">
+      <p class="skill-group-title">Brand & Marketing</p>
+      <div class="skill-tags">
+        <span class="skill-tag">Brand Strategy</span>
+        <span class="skill-tag">Copywriting</span>
+        <span class="skill-tag">Campaign Management</span>
+        <span class="skill-tag">Go-to-Market</span>
+        <span class="skill-tag">Social Media</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <p class="skill-group-title">Writing & Content</p>
+      <div class="skill-tags">
+        <span class="skill-tag">Long-form Essays</span>
+        <span class="skill-tag">Creative Writing</span>
+        <span class="skill-tag">Digital Storytelling</span>
+        <span class="skill-tag">Book Authorship</span>
+        <span class="skill-tag">Editorial</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <p class="skill-group-title">Design & Tech</p>
+      <div class="skill-tags">
+        <span class="skill-tag">Figma</span>
+        <span class="skill-tag">Wix Studio</span>
+        <span class="skill-tag">Canva</span>
+        <span class="skill-tag">Video Editing</span>
+        <span class="skill-tag">UI/UX Prototyping</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <p class="skill-group-title">Education</p>
+      <div class="skill-tags">
+        <span class="skill-tag">SMU — MSc Entrepreneurship</span>
+        <span class="skill-tag">UCL Summer School</span>
+        <span class="skill-tag">Digital Vidya Certification</span>
+        <span class="skill-tag">OP Jindal University — BBA</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner">
+    <p class="section-label" style="text-align:center;">Let's Connect</p>
+    <h2 class="contact-heading reveal">Got a story to<br/><em>tell together?</em></h2>
+    <p class="contact-sub reveal">Whether it's a brand, a campaign, a book, or just a conversation — I'm always open.</p>
+    <div class="contact-links reveal">
+      <a href="mailto:pranjalgai@gmail.com" class="contact-link">✉ pranjalgai@gmail.com</a>
+      <a href="https://www.linkedin.com/in/pranjal-gai" target="_blank" class="contact-link">in LinkedIn</a>
+      <a href="https://medium.com" target="_blank" class="contact-link">✍ Medium</a>
+      <a href="https://amazon.in" target="_blank" class="contact-link">☞ Buy My Book</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span>© 2025 Pranjal Gai</span>
+  <span>Writer · Brand Strategist · Author</span>
+  <span>Singapore</span>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
